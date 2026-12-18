@@ -1,16 +1,38 @@
 ---
+// 1. ZONA DE LÓGICA (Aquí escribes JS / TypeScript normal)
+const usuario: string = "Desarrollador";
+
+// Función sencilla
+function saludar(nombre: string): string {
+  return `¡Hola, ${nombre}! Ya estás programando en Astro.`;
+}
+
+// Array de textos
+const tecnologias: string[] = ["Git & GitHub", "Node.js", "Astro", "TypeScript"];
+
+const titulo = saludar(usuario);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<!-- 2. ZONA VISUAL (HTML) -->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Practicando Astro</title>
+  </head>
+  <body style="font-family: system-ui, sans-serif; padding: 2rem;">
+    
+    <!-- Pintamos el resultado de la función -->
+    <h1>{titulo}</h1>
+
+    <p>Tecnologías que estoy repasando hoy:</p>
+
+    <!-- Recorremos el array con .map() -->
+    <ul>
+      {tecnologias.map((item) => (
+        <li>🚀 {item}</li>
+      ))}
+    </ul>
+
+  </body>
 </html>
