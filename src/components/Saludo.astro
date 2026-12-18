@@ -1,0 +1,15 @@
+---
+// 1. DEFINIMOS EL MOLDE DE ENTRADA (interface Props)
+// Aquí usamos la interface que acabas de aprender para obligar a que nos pasen un 'nombre'
+interface Props {
+  nombre: string;
+}
+
+// 2. RECOGEMOS EL DATO QUE NOS ENVÍAN DESDE FUERA
+const { nombre } = Astro.props;
+---
+
+<!-- 3. PINTAMOS EL HTML USANDO ESE DATO -->
+<div style="border: 1px solid #ccc; padding: 1rem; margin-bottom: 0.5rem;">
+  <p>👋 ¡Hola, <strong>{nombre}</strong>!</p>
+</div>

@@ -1,38 +1,70 @@
 ---
-// 1. ZONA DE LÓGICA (Aquí escribes JS / TypeScript normal)
-const usuario: string = "Desarrollador";
-
-// Función sencilla
-function saludar(nombre: string): string {
-  return `¡Hola, ${nombre}! Ya estás programando en Astro.`;
+// 1. DEFINIMOS LA FORMA DE LOS DATOS (En PHP sería un array asociativo)
+interface Producto {
+  nombre: string;
+  precio: number;
+  enStock: boolean;
 }
 
-// Array de textos
-const tecnologias: string[] = ["Git & GitHub", "Node.js", "Astro", "TypeScript"];
+// 2. NUESTRA LISTA DE DATOS ORIGINAL (No la modificamos nunca)
+const catalogo: Producto[] = [
+  { nombre: "Teclado mecánico", precio: 80, enStock: true },
+  { nombre: "Ratón inalámbrico", precio: 45, enStock: false },
+  { nombre: "Monitor 24 pulgadas", precio: 150, enStock: true },
+  { nombre: "Alfombrilla XL", precio: 20, enStock: true },
+];
 
-const titulo = saludar(usuario);
+// 3. PROGRAMACIÓN FUNCIONAL: Encadenamos pasos sin tocar el array original
+
+// Paso A: .filter() -> Crea un nuevo array solo con los que cumplen la condición (true)
+const disponibles = catalogo.filter((producto) => producto.enStock === true);
+
+// Paso B: .reduce() -> Resume todo el array en un único valor (como sumar precios)
+// "acumulador" empieza en 0 (el segundo parámetro) y va sumando el precio de cada producto
+const precioTotal = disponibles.reduce((acumulador, producto) => acumulador + producto.precio, 0);
+
+//PASO C: .filter -> PARA LOS PRECIOS QUE SEAN MENORES A 100
+const baratos = catalogo.filter((producto) => producto.precio < 100);
+
+import Saludo from '../components/Saludo.astro';
+
 ---
 
-<!-- 2. ZONA VISUAL (HTML) -->
 <html lang="es">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <title>Practicando Astro</title>
+    <title>Práctica Funcional en Astro</title>
   </head>
   <body style="font-family: system-ui, sans-serif; padding: 2rem;">
     
-    <!-- Pintamos el resultado de la función -->
-    <h1>{titulo}</h1>
+    <h1>Catálogo disponible</h1>
+      <!-- Reutilizas el componente 3 veces con datos distintos -->
+    <Saludo nombre="Ana" />
+    <Saludo nombre="Carlos" />
+    <Saludo nombre="Lucía" />
+  
 
-    <p>Tecnologías que estoy repasando hoy:</p>
-
-    <!-- Recorremos el array con .map() -->
+    <!-- Paso C: .map() -> Transforma cada objeto en un trozo de HTML -->
     <ul>
-      {tecnologias.map((item) => (
-        <li>🚀 {item}</li>
+      {disponibles.map((producto) => (
+        <li>
+          <strong>{producto.nombre}</strong> — {producto.precio} €
+        </li>
       ))}
     </ul>
+
+	<ul>
+      {baratos.map((producto) => (
+        <li>
+          <strong>{producto.nombre}</strong> — {producto.precio} €
+        </li>
+      ))}
+    </ul>
+
+    <p>
+      <strong>Total del stock disponible:</strong> {precioTotal} €
+    </p>
 
   </body>
 </html>
